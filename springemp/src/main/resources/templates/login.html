@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{tw-fragments :: head('Connexion')}"></head>
+<body class="bg-background text-on-background font-base antialiased">
+
+<div class="min-h-screen flex items-center justify-center p-container-margin">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+        <div class="p-6 border-b border-outline-variant">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded bg-slate-900 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-white" style="font-variation-settings:'FILL' 1;">account_balance</span>
+                </div>
+                <div>
+                    <div class="text-xl font-black tracking-tight text-slate-900">SprinVoices</div>
+                    <div class="text-xs text-slate-500">Connexion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 space-y-4">
+            <div th:if="${param.error}" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                Identifiants incorrects.
+            </div>
+            <div th:if="${param.logout}" class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                Vous êtes déconnecté.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="space-y-4">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Identifiant</label>
+                    <input class="w-full rounded-lg border border-outline-variant bg-background px-3 py-2"
+                           type="text" name="username" autocomplete="username" required/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Mot de passe</label>
+                    <input class="w-full rounded-lg border border-outline-variant bg-background px-3 py-2"
+                           type="password" name="password" autocomplete="current-password" required/>
+                </div>
+
+                <button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg font-semibold text-sm hover:bg-slate-800 transition-colors"
+                        type="submit">
+                    Se connecter
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

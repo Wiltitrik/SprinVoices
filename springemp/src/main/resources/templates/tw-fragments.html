@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<head th:fragment="head(title)">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title th:text="${title}">SprinVoices</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        tertiary: "#000000",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#004b73",
+                        "surface-dim": "#d8dadc",
+                        secondary: "#515f74",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed": "#cce5ff",
+                        outline: "#76777d",
+                        error: "#ba1a1a",
+                        background: "#f7f9fb",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-primary": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#001d31",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#001d31",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#93ccff",
+                        surface: "#f7f9fb",
+                        "secondary-container": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d5e3fd",
+                        "on-secondary-container": "#57657b",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        primary: "#000000",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#188ace",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff"
+                    },
+                    spacing: {
+                        xs: "4px",
+                        md: "16px",
+                        sm: "8px",
+                        lg: "24px",
+                        xl: "32px",
+                        "container-margin": "24px",
+                        "table-cell-padding": "12px 16px"
+                    },
+                    fontFamily: {
+                        base: ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<header th:fragment="adminTopbar(active, isAdmin)">
+    <header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-50 bg-white border-b border-slate-200 text-slate-900 antialiased">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white" style="font-variation-settings:'FILL' 1;">account_balance</span>
+            </div>
+            <div>
+                <div class="text-lg font-black tracking-tight">SprinVoices</div>
+                <div class="text-xs text-slate-500" th:text="${isAdmin} ? 'Espace admin' : 'Espace client'">Espace admin</div>
+            </div>
+        </div>
+
+        <nav class="flex items-center gap-2">
+            <a th:href="@{/customers}"
+               th:if="${isAdmin}"
+               class="px-3 py-2 rounded-lg text-sm font-semibold"
+               th:classappend="${active}=='customers' ? ' bg-slate-900 text-white' : ' text-slate-600 hover:bg-slate-50'">
+                Clients
+            </a>
+            <a th:href="@{/products}"
+               th:if="${isAdmin}"
+               class="px-3 py-2 rounded-lg text-sm font-semibold"
+               th:classappend="${active}=='products' ? ' bg-slate-900 text-white' : ' text-slate-600 hover:bg-slate-50'">
+                Produits
+            </a>
+            <a th:href="@{/invoices}"
+               class="px-3 py-2 rounded-lg text-sm font-semibold"
+               th:classappend="${active}=='invoices' ? ' bg-slate-900 text-white' : ' text-slate-600 hover:bg-slate-50'">
+                Factures
+            </a>
+            <a th:href="@{/client}"
+               th:if="${!isAdmin}"
+               class="px-3 py-2 rounded-lg text-sm font-semibold"
+               th:classappend="${active}=='client' ? ' bg-slate-900 text-white' : ' text-slate-600 hover:bg-slate-50'">
+                Tableau de bord
+            </a>
+            <form th:action="@{/logout}" method="post" class="ml-2">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                    Déconnexion
+                </button>
+            </form>
+        </nav>
+    </header>
+</header>
+
+</body>
+</html>
+

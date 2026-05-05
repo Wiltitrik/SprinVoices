@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="light" lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SprinVoices - Tableau de bord client</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        tertiary: "#000000",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary-fixed-variant": "#004b73",
+                        "surface-dim": "#d8dadc",
+                        secondary: "#515f74",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed": "#cce5ff",
+                        outline: "#76777d",
+                        error: "#ba1a1a",
+                        background: "#f7f9fb",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-primary": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#001d31",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#001d31",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#93ccff",
+                        surface: "#f7f9fb",
+                        "secondary-container": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d5e3fd",
+                        "on-secondary-container": "#57657b",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        primary: "#000000",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#188ace",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        xs: "4px",
+                        md: "16px",
+                        base: "4px",
+                        sm: "8px",
+                        lg: "24px",
+                        xl: "32px",
+                        "container-margin": "24px",
+                        "table-cell-padding": "12px 16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        h3: ["Inter"],
+                        h2: ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        h1: ["Inter"],
+                        "data-tabular": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        h3: ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        h2: ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        h1: ["30px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "data-tabular": ["14px", { lineHeight: "20px", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+
+    <aside class="hidden lg:flex flex-col h-full sticky left-0 top-0 overflow-y-auto w-64 border-r border-slate-200 bg-slate-50 text-slate-900 text-sm font-medium z-40">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                </div>
+                <div>
+                    <div class="text-lg font-black text-slate-900 tracking-tight">SprinVoices</div>
+                    <div class="text-xs text-slate-500">Espace client</div>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-1">
+                <a class="bg-white text-slate-900 border-l-4 border-slate-900 px-4 py-3 flex items-center gap-3 hover:bg-slate-100 transition-all duration-200 ease-in-out"
+                   th:href="@{/client}">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Tableau de bord
+                </a>
+                <a class="text-slate-500 px-4 py-3 flex items-center gap-3 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 ease-in-out"
+                   th:href="@{/invoices}">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    Factures
+                </a>
+            </nav>
+        </div>
+
+        <div class="mt-auto p-6">
+            <form th:action="@{/logout}" method="post" class="flex flex-col gap-1">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="text-slate-500 px-4 py-3 flex items-center gap-3 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 ease-in-out text-left">
+                    <span class="material-symbols-outlined">logout</span>
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-background">
+        <header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-50 bg-white border-b border-slate-200 text-slate-900 antialiased">
+            <div class="flex items-center gap-4 lg:hidden">
+                <div class="text-xl font-bold tracking-tight text-slate-900">SprinVoices</div>
+            </div>
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-2">
+                <div class="text-sm text-slate-600" th:text="${customer.username}">username</div>
+                <span class="material-symbols-outlined text-slate-600" style="font-variation-settings: 'FILL' 1; font-size: 28px;">account_circle</span>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-container-margin lg:p-xl space-y-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="font-h1 text-h1 text-on-background mb-xs">Tableau de bord</h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant" th:text="'Bienvenue, ' + ${customer.name} + '.'">
+                        Aperçu de vos factures et de votre situation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md lg:gap-lg">
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg flex flex-col justify-between min-h-[140px] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]">account_balance_wallet</span>
+                    </div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider relative z-10">Total</div>
+                    <div class="mt-4 relative z-10">
+                        <div class="font-h1 text-h1 text-on-surface" th:text="${total}">0.00</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Somme de toutes vos factures</div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg flex flex-col justify-between min-h-[140px] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]">schedule</span>
+                    </div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider relative z-10">À payer</div>
+                    <div class="mt-4 relative z-10">
+                        <div class="font-h1 text-h1 text-on-surface" th:text="${aPayer}">0.00</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant mt-1" th:text="${nbAPayer} + ' factures en attente'">0 factures en attente</div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg flex flex-col justify-between min-h-[140px] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]">check_circle</span>
+                    </div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider relative z-10">Payées</div>
+                    <div class="mt-4 relative z-10">
+                        <div class="font-h1 text-h1 text-on-surface" th:text="${payees}">0.00</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Montant réglé</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+                <div class="p-lg border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-container-lowest sticky top-0 z-20">
+                    <h2 class="font-h2 text-h2 text-on-surface">Mes factures</h2>
+                    <div class="relative w-full sm:w-72">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+                        <input class="w-full pl-10 pr-4 py-2 bg-background border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-shadow"
+                               placeholder="Recherche (UI)" type="text" disabled/>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-surface-container text-on-surface-variant font-label-caps text-label-caps border-b border-outline-variant">
+                        <tr>
+                            <th class="p-table-cell-padding font-semibold tracking-wider">Facture</th>
+                            <th class="p-table-cell-padding font-semibold tracking-wider">Date</th>
+                            <th class="p-table-cell-padding font-semibold tracking-wider text-right">Montant</th>
+                            <th class="p-table-cell-padding font-semibold tracking-wider">Statut</th>
+                            <th class="p-table-cell-padding font-semibold tracking-wider text-right">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody class="font-data-tabular text-data-tabular text-on-surface divide-y divide-outline-variant">
+                        <tr th:each="inv : ${invoices}" class="hover:bg-surface-container-low transition-colors group">
+                            <td class="p-table-cell-padding" th:text="${inv.id}">1</td>
+                            <td class="p-table-cell-padding text-on-surface-variant" th:text="${inv.date}">-</td>
+                            <td class="p-table-cell-padding text-right font-medium" th:text="${inv.amount}">0.00</td>
+                            <td class="p-table-cell-padding">
+                                <span th:if="${inv.status.name() == 'PAID'}"
+                                      class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-caps text-label-caps bg-secondary-container text-on-secondary-container border border-secondary-fixed-dim/30">
+                                    Payée
+                                </span>
+                                <span th:if="${inv.status.name() == 'INVOICED'}"
+                                      class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-caps text-label-caps bg-surface-variant text-on-surface-variant border border-outline-variant/50">
+                                    En attente
+                                </span>
+                                <span th:if="${inv.status.name() == 'CREATED'}"
+                                      class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-caps text-label-caps bg-surface-variant text-on-surface-variant border border-outline-variant/50">
+                                    Brouillon
+                                </span>
+                            </td>
+                            <td class="p-table-cell-padding text-right">
+                                <a th:href="@{/invoices/{id}(id=${inv.id})}"
+                                   class="font-label-caps text-label-caps text-tertiary hover:underline opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100">
+                                    Voir
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
+
